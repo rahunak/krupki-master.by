@@ -84,7 +84,7 @@ export const ZATOCHKA_PAGES: Record<"nozhi" | "cepi-benzopil" | "instrument", Za
   nozhi: {
     slug: "nozhi",
     path: "/zatochka/nozhi/",
-    title: "Заточка ножей в Крупках — ручная, с отправкой по Беларуси",
+    title: "Заточка ножей в Крупках и по РБ | krupki-master.by",
     description:
       "Ручная заточка кухонных, охотничьих и туристических ножей в Крупках. Сохраняем угол и геометрию клинка. Отправка Белпочтой по всей Беларуси, оплата при получении.",
     h1: "Заточка ножей в Крупках — ручная, с отправкой по Беларуси",
@@ -123,7 +123,7 @@ export const ZATOCHKA_PAGES: Record<"nozhi" | "cepi-benzopil" | "instrument", Za
   "cepi-benzopil": {
     slug: "cepi-benzopil",
     path: "/zatochka/cepi-benzopil/",
-    title: "Заточка цепей бензопил в Крупках — по зубу, с отправкой",
+    title: "Заточка цепей бензопил в Крупках | krupki-master.by",
     description:
       "Заточка цепей бензопил Stihl, Husqvarna, Partner и других в Крупках: угол и глубина ограничителя по паспорту цепи. Отправка по Беларуси, оплата при получении.",
     h1: "Заточка цепей бензопил в Крупках",
@@ -160,7 +160,7 @@ export const ZATOCHKA_PAGES: Record<"nozhi" | "cepi-benzopil" | "instrument", Za
   instrument: {
     slug: "instrument",
     path: "/zatochka/instrument/",
-    title: "Заточка инструмента в Крупках — стамески, топоры, секаторы",
+    title: "Заточка инструмента в Крупках | krupki-master.by",
     description:
       "Заточка столярного и садового инструмента в Крупках: стамески, ножи рубанков, топоры, секаторы, ножницы. Ручная работа, отправка Белпочтой по Беларуси.",
     h1: "Заточка столярного и садового инструмента в Крупках",

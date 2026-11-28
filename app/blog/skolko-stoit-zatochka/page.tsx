@@ -2,20 +2,23 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ArticleLayout, { ArticleMeta } from "@/components/blog/ArticleLayout";
 import { pageAlternates } from "@/lib/seo";
+import RelatedService from "@/components/blog/RelatedService";
 
 export const metadata: Metadata = {
-  title: "Сколько стоит заточка ножей в Беларуси: цены 2026 | Крупки Мастер",
+  // Точная формулировка запроса («сколько стоит заточка ножей») в начале title:
+  // страница уже в топ-10 по «сколько стоит заточка ножей», но CTR 2.4%.
+  title: "Сколько стоит заточка ножей: цены 2026 | krupki-master.by",
   description:
-    "Сколько стоит заточка ножей в Беларуси в 2026 году: точки в ТЦ 3–7 BYN, частные мастера 10–25 BYN. Расценки по типам инструмента и за что вы платите.",
+    "Сколько стоит заточка ножей в Беларуси в 2026: точки в ТЦ 3–7 BYN, частные мастера 10–25 BYN. Расценки по типам инструмента, за что вы платите и сроки.",
   alternates: pageAlternates("/blog/skolko-stoit-zatochka/"),
 };
 
 const META: ArticleMeta = {
   slug: "skolko-stoit-zatochka",
-  title: "Сколько стоит заточка ножей в Беларуси: цены 2026 | Крупки Мастер",
+  title: "Сколько стоит заточка ножей: цены 2026 | krupki-master.by",
   h1: "Сколько стоит заточка ножей и инструмента в Беларуси: обзор цен 2026",
   description:
-    "Сколько стоит заточка ножей в Беларуси в 2026 году: точки в ТЦ 3–7 BYN, частные мастера 10–25 BYN. Расценки по типам инструмента и за что вы платите.",
+    "Сколько стоит заточка ножей в Беларуси в 2026: точки в ТЦ 3–7 BYN, частные мастера 10–25 BYN. Расценки по типам инструмента, за что вы платите и сроки.",
   publishedAt: "2026-09-29T10:00:00+03:00",
 };
 
@@ -100,6 +103,13 @@ export default function Post() {
         <Link href="/doski/" className="text-[#D97706] hover:underline">доски и менажницы из дуба</Link> ручной работы,
         от 35 BYN с доставкой.
       </p>
+
+      <RelatedService
+        title="Сколько стоит у нас"
+        text="Кухонный нож — от 4 BYN, цепь бензопилы — от 9 BYN, охотничий — от 12 BYN. Цену подтверждаем после осмотра инструмента, фото до/после присылаем в Viber до оплаты."
+        href="/zatochka/"
+        linkLabel="Прайс мастерской и отправка почтой"
+      />
     </ArticleLayout>
   );
 }

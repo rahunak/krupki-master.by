@@ -22,7 +22,7 @@ import { pageAlternates } from "@/lib/seo";
 const PATH = "/zatochka/";
 
 export const metadata: Metadata = {
-  title: "Заточка ножей и инструмента — мастерская в Крупках | krupki-master.by",
+  title: "Заточка ножей в Крупках — мастерская | krupki-master.by",
   description:
     "Ручная заточка ножей, цепей бензопил и инструмента в Крупках. Отправка Белпочтой и Европочтой по всей Беларуси, оплата при получении. Цены от 4 BYN.",
   alternates: pageAlternates(PATH),

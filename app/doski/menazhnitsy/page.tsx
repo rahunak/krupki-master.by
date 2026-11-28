@@ -5,7 +5,7 @@ import { pageAlternates } from "@/lib/seo";
 const SITE_URL = "https://krupki-master.by";
 
 export const metadata: Metadata = {
-  title: "Менажница и сервировочная доска из дуба — заказать с доставкой по Беларуси",
+  title: "Менажницы из дуба на заказ | krupki-master.by",
   description:
     "Менажница и сервировочная доска для подачи блюд из массива дуба ручной работы: классическая 40×25 см от 80 р., с соусниками от 100 р. Изготовление в Крупках, доставка по всей Беларуси, оплата наложенным платежом.",
   keywords: [
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   ],
   alternates: pageAlternates("/doski/menazhnitsy/"),
   openGraph: {
-    title: "Менажница и сервировочная доска из дуба — заказать с доставкой по Беларуси",
+    title: "Менажницы из дуба на заказ | krupki-master.by",
     description:
       "Менажница и сервировочная доска из массива дуба ручной работы: классическая 40×25 см от 80 р., с соусниками от 100 р. Изготовление в Крупках, доставка по всей Беларуси.",
     url: `${SITE_URL}/doski/menazhnitsy/`,

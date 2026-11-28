@@ -21,9 +21,23 @@ const NAV_LINKS = [
   { href: "/doski/", label: "Изделия из дерева" },
 ];
 
-export default function Header() {
+/**
+ * variant="craft" — тёплая поверхность раздела «Изделия из дерева».
+ * Структура, меню и поведение те же, меняется только палитра.
+ */
+export default function Header({ variant = "default" }: { variant?: "default" | "craft" }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const isCraft = variant === "craft";
+  const ctaClass = isCraft
+    ? "bg-craft-accent text-craft-bg hover:bg-craft-accent-strong"
+    : "bg-[#D97706] text-[#0A0A0B] hover:bg-[#F59E0B]";
+  const navClass = isCraft
+    ? "text-[13px] font-medium text-craft-muted hover:text-craft-text transition-colors duration-200"
+    : "text-[13px] font-medium text-[#7A8494] hover:text-[#EDE8E0] transition-colors duration-200";
+  const phoneClass = isCraft
+    ? "text-craft-muted hover:text-craft-accent"
+    : "text-[#C8C2BA] hover:text-[#D97706]";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -35,7 +49,9 @@ export default function Header() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "border-b border-white/[0.07] bg-[#0C0C0E]/95 backdrop-blur-xl"
+          ? isCraft
+            ? "border-b border-craft-border bg-craft-bg/95 backdrop-blur-xl"
+            : "border-b border-white/[0.07] bg-[#0C0C0E]/95 backdrop-blur-xl"
           : "bg-transparent"
       }`}
     >
@@ -48,7 +64,7 @@ export default function Header() {
               <Link
                 key={n.href}
                 href={n.href}
-                className="text-[13px] font-medium text-[#7A8494] hover:text-[#EDE8E0] transition-colors duration-200"
+                className={navClass}
               >
                 {n.label}
               </Link>
@@ -56,7 +72,7 @@ export default function Header() {
               <a
                 key={n.href}
                 href={n.href}
-                className="text-[13px] font-medium text-[#7A8494] hover:text-[#EDE8E0] transition-colors duration-200"
+                className={navClass}
               >
                 {n.label}
               </a>
@@ -68,14 +84,14 @@ export default function Header() {
           {/* Телефон в шапке: часть клиентов не заполняет форму, а звонит сразу */}
           <a
             href={`tel:${PHONE_NUMBER}`}
-            className="hidden lg:inline-flex items-center gap-1.5 text-[#C8C2BA] text-[13px] font-medium whitespace-nowrap hover:text-[#D97706] transition-colors duration-200"
+            className={`hidden lg:inline-flex items-center gap-1.5 text-[13px] font-medium whitespace-nowrap transition-colors duration-200 ${phoneClass}`}
           >
             <Phone size={14} aria-hidden="true" />
             {PHONE_DISPLAY}
           </a>
           <Link
             href="/#order"
-            className="hidden md:inline-flex items-center gap-1.5 bg-[#D97706] text-[#0A0A0B] font-bold text-[13px] px-5 py-2.5 rounded-[2px] hover:bg-[#F59E0B] active:scale-[0.98] transition-all duration-150"
+            className={`hidden md:inline-flex items-center gap-1.5 font-bold text-[13px] px-5 py-2.5 rounded-[2px] active:scale-[0.98] transition-all duration-150 ${ctaClass}`}
           >
             Оставить заявку
           </Link>
@@ -92,7 +108,13 @@ export default function Header() {
 
       {/* Mobile drawer */}
       {menuOpen && (
-        <div className="md:hidden border-t border-white/[0.06] bg-[#0C0C0E]/98 backdrop-blur-xl px-5 pb-6 pt-2">
+        <div
+          className={`md:hidden border-t backdrop-blur-xl px-5 pb-6 pt-2 ${
+            isCraft
+              ? "border-craft-border bg-craft-bg/98"
+              : "border-white/[0.06] bg-[#0C0C0E]/98"
+          }`}
+        >
           <nav aria-label="Мобильная навигация">
             {NAV_LINKS.map((n) => (
               n.href.startsWith("/") ? (
@@ -128,7 +150,7 @@ export default function Header() {
           <Link
             href="/#order"
             onClick={() => setMenuOpen(false)}
-            className="flex items-center justify-center gap-2 mt-4 w-full bg-[#D97706] text-[#0A0A0B] font-bold text-[15px] py-4 rounded-[2px]"
+            className={`flex items-center justify-center gap-2 mt-4 w-full font-bold text-[15px] py-4 rounded-[2px] ${ctaClass}`}
           >
             Оставить заявку
           </Link>

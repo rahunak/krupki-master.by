@@ -7,8 +7,8 @@ import { pageAlternates } from "@/lib/seo";
 const service = SERVICES.elektrik;
 
 export const metadata: Metadata = {
-  // Без домена в title: с ним заголовок выходил за 60 символов и обрезался
-  // в выдаче вместе с «выезд мастера».
+  // Домен в хвосте title — требование владельца (уникальность, 2026-11-28).
+  // Длину держим ≤ 60 символов, чтобы хвост не обрезался в выдаче.
   title: service.title,
   description: service.description,
   alternates: pageAlternates(service.path),

@@ -4,12 +4,12 @@ import ArticleLayout, { ArticleCTA, ArticleMeta } from "@/components/blog/Articl
 import { pageAlternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Менажница как подарок: 7 сценариев на новоселье, свадьбу и праздник | Крупки Мастер",
+  title: "Менажница как подарок: 7 сценариев | krupki-master.by",
   description:
     "7 поводов подарить менажницу: новоселье, свадьба, юбилей, 8 марта, Новый год. Как выбрать менажницу из дуба в подарок и что приложить к нему.",
   alternates: pageAlternates("/blog/menazhnitsa-podarok/"),
   openGraph: {
-    title: "Менажница как подарок: 7 сценариев на новоселье, свадьбу и праздник | Крупки Мастер",
+    title: "Менажница как подарок: 7 сценариев | krupki-master.by",
     description:
       "Кому и почему дарят менажницу: новоселье, свадьба, юбилей, 8 марта, Новый год. Что приложить к подарку.",
     url: "https://krupki-master.by/blog/menazhnitsa-podarok",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 
 const META: ArticleMeta = {
   slug: "menazhnitsa-podarok",
-  title: "Менажница как подарок: 7 сценариев на новоселье, свадьбу и праздник | Крупки Мастер",
+  title: "Менажница как подарок: 7 сценариев | krupki-master.by",
   h1: "Менажница как подарок: кому дарить и как выбрать (7 сценариев)",
   description:
     "7 поводов подарить менажницу: новоселье, свадьба, юбилей, 8 марта, Новый год. Как выбрать менажницу из дуба в подарок и что приложить к нему.",

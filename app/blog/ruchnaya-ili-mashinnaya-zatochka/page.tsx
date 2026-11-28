@@ -4,7 +4,7 @@ import ArticleLayout, { ArticleMeta } from "@/components/blog/ArticleLayout";
 import { pageAlternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Ручная или машинная заточка ножей: что выбрать в 2026 | Крупки Мастер",
+  title: "Ручная или машинная заточка ножей | krupki-master.by",
   description:
     "Машинная за 3 BYN в торговом центре или ручная за 10–20 у мастера: цена перегрева металла и одинакового угла. Когда дешёвая заточка честно достаточна.",
   alternates: pageAlternates("/blog/ruchnaya-ili-mashinnaya-zatochka/"),
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const META: ArticleMeta = {
   slug: "ruchnaya-ili-mashinnaya-zatochka",
-  title: "Ручная или машинная заточка ножей: что выбрать в 2026 | Крупки Мастер",
+  title: "Ручная или машинная заточка ножей | krupki-master.by",
   h1: "Ручная или машинная заточка ножей: честное сравнение без рекламы",
   description:
     "Машинная за 3 BYN в торговом центре или ручная за 10–20 у мастера: цена перегрева металла и одинакового угла. Когда дешёвая заточка честно достаточна.",

@@ -5,7 +5,7 @@ import { pageAlternates } from "@/lib/seo";
 const SITE_URL = "https://krupki-master.by";
 
 export const metadata: Metadata = {
-  title: "Разделочные доски из дуба ручной работы — купить с доставкой по Беларуси",
+  title: "Разделочные доски из дуба на заказ | krupki-master.by",
   description:
     "Разделочные доски из массива дуба ручной работы: 30×20 см от 35 р., 40×30 см от 55 р. Изготовление под заказ в Крупках, доставка Белпочтой по всей Беларуси, оплата наложенным платежом.",
   keywords: [
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   ],
   alternates: pageAlternates("/doski/razdelochnye/"),
   openGraph: {
-    title: "Разделочные доски из дуба ручной работы — купить с доставкой по Беларуси",
+    title: "Разделочные доски из дуба на заказ | krupki-master.by",
     description:
       "Разделочные доски из массива дуба ручной работы: 30×20 см от 35 р., 40×30 см от 55 р. Изготовление под заказ в Крупках, доставка Белпочтой по всей Беларуси.",
     url: `${SITE_URL}/doski/razdelochnye/`,

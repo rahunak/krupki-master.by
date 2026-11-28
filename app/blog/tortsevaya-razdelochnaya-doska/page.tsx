@@ -2,17 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ArticleLayout, { ArticleCTA, ArticleMeta } from "@/components/blog/ArticleLayout";
 import { pageAlternates } from "@/lib/seo";
+import RelatedService from "@/components/blog/RelatedService";
 
 export const metadata: Metadata = {
-  title: "Торцевая разделочная доска: что это, чем отличается и почему дороже | Крупки Мастер",
+  // Title был 83 символа — обрезался в мобильной выдаче (162 показа, CTR 2.5%).
+  title: "Торцевая разделочная доска: что это | krupki-master.by",
   description:
-    "Чем end grain отличается от обычной ламинированной доски: строение древесины, затягивание следов ножа, срок службы. Почему дороже и где заказать в РБ.",
+    "Торцевая доска — массив, где волокна смотрят вверх: нож режет между волокнами, следы затягиваются, кромка живёт дольше. Чем отличается и почему дороже.",
   alternates: pageAlternates("/blog/tortsevaya-razdelochnaya-doska/"),
   openGraph: {
-    title: "Торцевая разделочная доска: что это, чем отличается и почему дороже | Крупки Мастер",
+    title: "Торцевая разделочная доска: что это | krupki-master.by",
     description:
       "Торцевая доска (end grain): что это такое, чем отличается от обычной и почему стоит дороже. Где заказать из дуба в Беларуси.",
-    url: "https://krupki-master.by/blog/tortsevaya-razdelochnaya-doska",
+    url: "https://krupki-master.by/blog/tortsevaya-razdelochnaya-doska/",
     siteName: "Krupki Master",
     locale: "ru_BY",
     type: "article",
@@ -27,7 +29,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Торцевая разделочная доска: что это и почему дороже",
+    title: "Торцевая разделочная доска: что это | krupki-master.by",
     description: "End grain против обычной — строение древесины, срок службы, уход.",
     images: ["https://krupki-master.by/blog_og/og-blog-tortsevaya.jpg"],
   },
@@ -35,10 +37,10 @@ export const metadata: Metadata = {
 
 const META: ArticleMeta = {
   slug: "tortsevaya-razdelochnaya-doska",
-  title: "Торцевая разделочная доска: что это, чем отличается и почему дороже | Крупки Мастер",
+  title: "Торцевая разделочная доска: что это | krupki-master.by",
   h1: "Торцевая разделочная доска: что это такое, чем отличается от обычной и почему стоит дороже",
   description:
-    "Чем end grain отличается от обычной ламинированной доски: строение древесины, затягивание следов ножа, срок службы. Почему дороже и где заказать в РБ.",
+    "Торцевая доска — массив, где волокна смотрят вверх: нож режет между волокнами, следы затягиваются, кромка живёт дольше. Чем отличается и почему дороже.",
   publishedAt: "2026-10-23T12:00:00+03:00",
 };
 
@@ -120,6 +122,13 @@ export default function Post() {
         <li><strong>Тем, кто хочет одну доску на 10+ лет</strong> и готов за ней ухаживать;</li>
         <li><strong>Как подарок</strong>: торцевой блок из дуба — уместный презент к набору ножей. Если ищете именно подарок — посмотрите <Link href="/doski/menazhnitsy/" className="text-[#D97706] hover:underline">менажницы из дуба</Link> и <Link href="/doski/razdelochnye/" className="text-[#D97706] hover:underline">разделочные доски под заказ</Link>.</li>
       </ul>
+
+      <RelatedService
+        title="Заказать торцевую доску"
+        text="Делаем торцевые доски из массива дуба под заказ: размер, рисунок «шахматки», гравировка. Отправляем Белпочтой и Европочтой по всей Беларуси."
+        href="/doski/razdelochnye/"
+        linkLabel="Разделочные доски из дуба"
+      />
 
       <ArticleCTA text="Расскажите, какая доска нужна — размеры и рисунок, посчитаем стоимость и срок. Изготовим из массива дуба в мастерской в Крупках и отправим в любой город Беларуси." />
     </ArticleLayout>

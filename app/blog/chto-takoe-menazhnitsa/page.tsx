@@ -4,12 +4,12 @@ import ArticleLayout, { ArticleMeta } from "@/components/blog/ArticleLayout";
 import { pageAlternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Менажница из дуба: доска для подачи сыра и закусок | Крупки Мастер",
+  title: "Менажница из дуба: что это и для подачи | krupki-master.by",
   description:
     "Менажница — доска для подачи из дуба: сыр, мясо и закуски в одной подаче. Чем она отличается от разделочной доски и блюда с перегородками на столе.",
   alternates: pageAlternates("/blog/chto-takoe-menazhnitsa/"),
   openGraph: {
-    title: "Менажница из дуба: доска для подачи сыра и закусок | Крупки Мастер",
+    title: "Менажница из дуба: что это и для подачи | krupki-master.by",
     description:
       "Менажница — доска для подачи блюд: сыра, мяса, закусок. Чем отличается от разделочной, как выбрать и использовать.",
     url: "https://krupki-master.by/blog/chto-takoe-menazhnitsa",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 
 const META: ArticleMeta = {
   slug: "chto-takoe-menazhnitsa",
-  title: "Менажница из дуба: доска для подачи сыра и закусок | Крупки Мастер",
+  title: "Менажница из дуба: что это и для подачи | krupki-master.by",
   h1: "Что такое менажница: для чего нужна, как выбрать и чем отличается от обычной доски",
   description:
     "Менажница — доска для подачи из дуба: сыр, мясо и закуски в одной подаче. Чем она отличается от разделочной доски и блюда с перегородками на столе.",

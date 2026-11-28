@@ -4,12 +4,12 @@ import ArticleLayout, { ArticleCTA, ArticleMeta } from "@/components/blog/Articl
 import { pageAlternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Как делают доску под заказ: этапы от лога до готовой доски | Крупки Мастер",
+  title: "Как делают доску под заказ: 7 этапов | krupki-master.by",
   description:
     "Доска под заказ в 7 этапов мастерской: отбор дуба, раскрой на ламели, склейка, шлифовка, масло и воск, упаковка. Почему самому делать дольше и дороже.",
   alternates: pageAlternates("/blog/kak-delayut-dosku-pod-zakaz/"),
   openGraph: {
-    title: "Как делают доску под заказ: этапы от лога до готовой доски | Крупки Мастер",
+    title: "Как делают доску под заказ: 7 этапов | krupki-master.by",
     description:
       "Этапы работы мастерской: выбор дуба, раскрой на ламели, склеивание и пресс, шлифовка, масло и воск, финальная проверка, упаковка и отправка.",
     url: "https://krupki-master.by/blog/kak-delayut-dosku-pod-zakaz",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 
 const META: ArticleMeta = {
   slug: "kak-delayut-dosku-pod-zakaz",
-  title: "Как делают доску под заказ: этапы от лога до готовой доски | Крупки Мастер",
+  title: "Как делают доску под заказ: 7 этапов | krupki-master.by",
   h1: "Как делают разделочную доску под заказ: 7 этапов мастерской",
   description:
     "Доска под заказ в 7 этапов мастерской: отбор дуба, раскрой на ламели, склейка, шлифовка, масло и воск, упаковка. Почему самому делать дольше и дороже.",

@@ -121,6 +121,55 @@
   --color-sidebar-ring: var(--sidebar-ring);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Craft surface — тёплая ремесленная палитра раздела «Изделия из дерева».
+     Отдельные имена, чтобы не менять legacy-темы остальных страниц. */
+  --color-craft-bg: var(--craft-bg);
+  --color-craft-surface: var(--craft-surface);
+  --color-craft-raised: var(--craft-raised);
+  --color-craft-text: var(--craft-text);
+  --color-craft-muted: var(--craft-muted);
+  --color-craft-accent: var(--craft-accent);
+  --color-craft-accent-strong: var(--craft-accent-strong);
+  --color-craft-border: var(--craft-border);
+  --font-display: var(--font-cormorant);
+}
+
+/* Craft surface: тёплый near-black + brass. Токены заданы в :root, чтобы
+   компоненты могли читать их и через Tailwind (bg-craft-surface), и в CSS. */
+:root {
+  --craft-bg: #14110f;
+  --craft-surface: #1c1815;
+  --craft-raised: #241f1b;
+  --craft-text: #f3ece2;
+  --craft-muted: #a79e93;
+  --craft-accent: #c9974a;
+  --craft-accent-strong: #e0b36a;
+  --craft-border: rgba(243, 236, 226, 0.1);
+}
+
+@layer components {
+  /* Заголовки craft-раздела: serif display вместо Geist Sans. */
+  .theme-craft h1,
+  .theme-craft h2,
+  .theme-craft h3,
+  .theme-craft .font-display {
+    font-family: var(--font-cormorant), Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.08;
+  }
+
+  /* Тонкая brass-линия-разделитель. */
+  .craft-rule {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      var(--craft-accent) 0%,
+      rgba(201, 151, 74, 0.25) 45%,
+      transparent 100%
+    );
+  }
 }
 
 @layer base {

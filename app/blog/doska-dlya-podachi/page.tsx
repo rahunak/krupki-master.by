@@ -4,12 +4,12 @@ import ArticleLayout, { ArticleCTA, ArticleMeta } from "@/components/blog/Articl
 import { pageAlternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Доска для подачи: 5 расстановок (сырная, стейк, закуски) | Крупки Мастер",
+  title: "Доска для подачи: 5 расстановок | krupki-master.by",
   description:
     "5 рабочих расстановок на дубовой доске: сырная плато, стейк, закуски к вину, завтрак и праздничный стол. Какой размер доски нужен для подачи и почему дуб.",
   alternates: pageAlternates("/blog/doska-dlya-podachi/"),
   openGraph: {
-    title: "Доска для подачи: 5 расстановок (сырная, стейк, закуски) | Крупки Мастер",
+    title: "Доска для подачи: 5 расстановок | krupki-master.by",
     description:
       "Как красиво подать еду на деревянной доске: сырная плато, стейк, закуски к вину, завтрак и праздничный стол.",
     url: "https://krupki-master.by/blog/doska-dlya-podachi",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 
 const META: ArticleMeta = {
   slug: "doska-dlya-podachi",
-  title: "Доска для подачи: 5 расстановок (сырная, стейк, закуски) | Крупки Мастер",
+  title: "Доска для подачи: 5 расстановок | krupki-master.by",
   h1: "Доска для подачи: 5 расстановок, которые работают всегда",
   description:
     "5 рабочих расстановок на дубовой доске: сырная плато, стейк, закуски к вину, завтрак и праздничный стол. Какой размер доски нужен для подачи и почему дуб.",

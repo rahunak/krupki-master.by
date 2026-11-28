@@ -4,7 +4,7 @@ import ArticleLayout, { ArticleCTA, ArticleMeta } from "@/components/blog/Articl
 import { pageAlternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Что подарить на Новый год: 5 идей с дубовой доской и менажницей | Крупки Мастер",
+  title: "Что подарить на Новый год: 5 идей из дуба | krupki-master.by",
   description:
     "Практичные подарки на Новый год: кому дарить разделочную доску, менажницу, доску-слайс. Сценарии для родителей, коллеги и тех, кто любит готовить. Сроки и доставка по Беларуси.",
   alternates: pageAlternates("/blog/chto-podarit-na-novyi-god/"),
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 
 const META: ArticleMeta = {
   slug: "chto-podarit-na-novyi-god",
-  title: "Что подарить на Новый год: 5 идей с дубовой доской и менажницей | Крупки Мастер",
+  title: "Что подарить на Новый год: 5 идей из дуба | krupki-master.by",
   h1: "Что подарить на Новый год: 5 идей с доской и менажницей из дуба",
   description:
     "Практичные подарки на Новый год: кому дарить разделочную доску, менажницу, доску-слайс. Сценарии для родителей, коллеги и тех, кто любит готовить. Сроки и доставка по Беларуси.",

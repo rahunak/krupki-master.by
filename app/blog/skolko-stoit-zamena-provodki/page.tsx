@@ -6,7 +6,7 @@ import { pageAlternates } from "@/lib/seo";
 const PATH = "/blog/skolko-stoit-zamena-provodki/";
 
 export const metadata: Metadata = {
-  title: "Замена проводки в квартире: из чего складывается цена",
+  title: "Замена проводки: из чего складывается цена | krupki-master.by",
   description:
     "Из чего складывается стоимость замены проводки: объём, штробление, материалы, щит и доступ. Почему электрик называет цену после осмотра и как её проверить.",
   alternates: pageAlternates(PATH),
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 const META: ArticleMeta = {
   slug: "skolko-stoit-zamena-provodki",
-  title: "Замена проводки в квартире: из чего складывается цена",
+  title: "Замена проводки: из чего складывается цена | krupki-master.by",
   h1: "Сколько стоит заменить проводку в квартире и почему цену не называют заранее",
   description:
     "Из чего складывается стоимость замены проводки: объём, штробление, материалы, щит и доступ. Почему электрик называет цену после осмотра и как её проверить.",

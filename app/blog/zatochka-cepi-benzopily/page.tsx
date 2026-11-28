@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ArticleLayout, { ArticleMeta } from "@/components/blog/ArticleLayout";
 import { pageAlternates } from "@/lib/seo";
+import RelatedService from "@/components/blog/RelatedService";
 
 export const metadata: Metadata = {
-  title: "Заточка цепи бензопилы: цена, признаки затупления | Крупки Мастер",
+  // Основной запрос страницы был только в H1, в title — нет (поз. 35.8 по «заточка цепи бензопилы»).
+  title: "Заточка цепи бензопилы: цена и сроки | krupki-master.by",
   description:
     "Признаки тупой цепи: пыль вместо щепок, пила тянет в сторону, дым из реза. Болгарке — нет. Заточка от 9 BYN, приём цепей почтой по всей Беларуси.",
   alternates: pageAlternates("/blog/zatochka-cepi-benzopily/"),
@@ -12,7 +14,8 @@ export const metadata: Metadata = {
 
 const META: ArticleMeta = {
   slug: "zatochka-cepi-benzopily",
-  title: "Заточка цепи бензопилы: цена, признаки затупления | Крупки Мастер",
+  // Основной запрос страницы был только в H1, в title — нет (поз. 35.8 по «заточка цепи бензопилы»).
+  title: "Заточка цепи бензопилы: цена и сроки | krupki-master.by",
   h1: "Заточка цепи бензопилы: когда пора, сколько стоит и почему не болгаркой",
   description:
     "Признаки тупой цепи: пыль вместо щепок, пила тянет в сторону, дым из реза. Болгарке — нет. Заточка от 9 BYN, приём цепей почтой по всей Беларуси.",
@@ -86,6 +89,13 @@ export default function Post() {
         <Link href="/doski/razdelochnye/" className="text-[#D97706] hover:underline"> доски из дуба</Link> и
         <Link href="/doski/menazhnitsy/" className="text-[#D97706] hover:underline"> менажницы</Link> для подачи.
       </p>
+
+      <RelatedService
+        title="Заточка цепей бензопил"
+        text="Каждый зуб — вручную на станке с контролем угла и глубины, без перегрева и без снятия лишнего металла. Цепь можно отправить почтой из любого города Беларуси."
+        href="/zatochka/cepi-benzopil/"
+        linkLabel="Заточить цепь бензопилы"
+      />
     </ArticleLayout>
   );
 }

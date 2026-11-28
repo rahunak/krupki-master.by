@@ -4,7 +4,7 @@ import ArticleLayout, { ArticleCTA, ArticleMeta } from "@/components/blog/Articl
 import { pageAlternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Успеть к Новому году: когда заказывать доску и менажницу в подарок | Крупки Мастер",
+  title: "Успеть к Новому году: сроки заказа | krupki-master.by",
   description:
     "Сроки изготовления (3–7 дней) и доставки почтой (1–3 дня) к Новому году: до какой даты заказывать разделочную доску или менажницу, чтобы подарок приехал к празднику. Оплата наложенным платежом.",
   alternates: pageAlternates("/blog/uspet-zakazat-podarok-na-novyi-god/"),
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 
 const META: ArticleMeta = {
   slug: "uspet-zakazat-podarok-na-novyi-god",
-  title: "Успеть к Новому году: когда заказывать доску и менажницу в подарок | Крупки Мастер",
+  title: "Успеть к Новому году: сроки заказа | krupki-master.by",
   h1: "Успеть к Новому году: сроки заказа доски и менажницы",
   description:
     "Изделие под заказ к празднику: 3–7 дней изготовления плюс 1–3 дня почты. До какой даты заказывать, чтобы подарок приехал к Новому году. Оплата наложенным платежом после осмотра.",

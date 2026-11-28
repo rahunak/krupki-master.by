@@ -23,6 +23,8 @@ export const BLOG_POSTS = [
   "ruchnaya-ili-mashinnaya-zatochka",
   "kak-otpravit-instrument-belpochtoy",
   "skolko-stoit-zatochka",
+  "zatochka-nozhej-myasorubki",
+  "musat-ili-tochilka",
 ] as const;
 
 export interface PublicRoute {
@@ -38,6 +40,17 @@ const OLD_PAGE_DATE = "2026-11-04";
 /** Даты новых статей для sitemap: остальные статьи остаются на OLD_PAGE_DATE */
 const BLOG_POST_DATES: Record<string, string> = {
   "skolko-stoit-zamena-provodki": "2026-11-06",
+  // 2026-11-28: переписаны title/description под запросы из GSC + добавлена
+  // коммерческая перелинковка. Дата реально изменённого контента (SDD 3.4).
+  "ugol-zatochki-nozha": "2026-11-28",
+  "tortsevaya-razdelochnaya-doska": "2026-11-28",
+  "uhod-za-doskoy-iz-duba": "2026-11-28",
+  "kak-vybrat-razdelochnuyu-dosku": "2026-11-28",
+  "skolko-stoit-zatochka": "2026-11-28",
+  "zatochka-cepi-benzopily": "2026-11-28",
+  // Новые статьи
+  "zatochka-nozhej-myasorubki": "2026-11-28",
+  "musat-ili-tochilka": "2026-11-28",
 };
 
 export const PUBLIC_ROUTES: PublicRoute[] = [
@@ -70,7 +83,7 @@ export const PUBLIC_ROUTES: PublicRoute[] = [
   { path: "/doski/menazhnitsy/", priority: 0.7, changeFrequency: "weekly", lastModified: OLD_PAGE_DATE },
 
   // Блог (обновлён под услуги 06.11.2026)
-  { path: "/blog/", priority: 0.8, changeFrequency: "weekly", lastModified: NEW_PAGE_DATE },
+  { path: "/blog/", priority: 0.8, changeFrequency: "weekly", lastModified: "2026-11-28" },
   ...BLOG_POSTS.map<PublicRoute>((slug) => ({
     path: `/blog/${slug}/`,
     priority: 0.6,

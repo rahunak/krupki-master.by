@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import { SITE_URL, SITE_NAME, PHONE_NUMBER, POSTAL_CODE } from "@/data/contacts";
 import YandexMetrika from "@/components/YandexMetrika";
@@ -16,6 +16,15 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin", "cyrillic"], display: "swap",
+});
+
+// Serif display для craft-раздела (/doski/, позже мастерская).
+// Используется только внутри .theme-craft — остальные страницы остаются на Geist.
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin", "cyrillic"],
+  weight: ["500", "600"],
+  display: "swap",
 });
 
 export const viewport: Viewport = {
@@ -254,7 +263,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ru"
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${cormorant.variable}`}
       style={{ scrollBehavior: "smooth" }}
     >
       <head>

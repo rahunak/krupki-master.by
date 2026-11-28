@@ -49,6 +49,25 @@ const nextConfig: NextConfig = {
             key: "Cache-Control",
             value: "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
           },
+          // Базовая безопасность (P2 из аудита 2026-11-18). CSP сознательно
+          // не включаем: ломает инлайн-скрипты GTM/Метрики и шрифты, а к
+          // ранжированию эти заголовки отношения не имеют.
+          {
+            key: "Strict-Transport-Security",
+            value: "max-age=63072000; includeSubDomains; preload",
+          },
+          {
+            key: "X-Content-Type-Options",
+            value: "nosniff",
+          },
+          {
+            key: "Referrer-Policy",
+            value: "strict-origin-when-cross-origin",
+          },
+          {
+            key: "X-Frame-Options",
+            value: "SAMEORIGIN",
+          },
         ],
       },
     ];

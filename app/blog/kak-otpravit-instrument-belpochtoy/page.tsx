@@ -4,7 +4,7 @@ import ArticleLayout, { ArticleMeta } from "@/components/blog/ArticleLayout";
 import { pageAlternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Как отправить нож на заточку Белпочтой: инструкция | Крупки Мастер",
+  title: "Как отправить нож на заточку Белпочтой | krupki-master.by",
   description:
     "Как упаковать нож, цепь бензопилы или нож мясорубки, вложить записку мастеру и отправить Белпочтой или Европочтой. Стоимость, наложенный платёж, сроки.",
   alternates: pageAlternates("/blog/kak-otpravit-instrument-belpochtoy/"),
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const META: ArticleMeta = {
   slug: "kak-otpravit-instrument-belpochtoy",
-  title: "Как отправить нож на заточку Белпочтой: инструкция | Крупки Мастер",
+  title: "Как отправить нож на заточку Белпочтой | krupki-master.by",
   h1: "Как отправить нож или цепь на заточку почтой: пошагово для любого города Беларуси",
   description:
     "Как упаковать нож, цепь бензопилы или нож мясорубки, вложить записку мастеру и отправить Белпочтой или Европочтой. Стоимость, наложенный платёж, сроки.",

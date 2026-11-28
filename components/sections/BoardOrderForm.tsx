@@ -28,7 +28,8 @@ const visibleProductOptions = PRODUCT_OPTIONS.filter(
   (o) => !(GIFT_HIDDEN && o.value === "gift-set"),
 );
 
-export default function BoardOrderForm() {
+export default function BoardOrderForm({ variant = "default" }: { variant?: "default" | "craft" }) {
+  const isCraft = variant === "craft";
   const [form, setForm] = useState({ phone: "", address: "", notes: "" });
   const [product, setProduct] = useState<ProductType>("large-board");
   const [submitted, setSubmitted] = useState(false);
@@ -89,86 +90,92 @@ export default function BoardOrderForm() {
     }
   };
 
-  const inputBase =
-    "w-full bg-[#080809] border border-white/[0.09] text-[#EDE8E0] placeholder-[#333337] " +
-    "rounded-[2px] px-4 py-3.5 text-sm focus:outline-none focus:border-[#D97706]/60 " +
-    "focus:ring-1 focus:ring-[#D97706]/20 transition-all duration-200";
+  const inputBase = isCraft
+    ? "w-full bg-craft-bg border border-craft-border text-craft-text placeholder-craft-muted/60 rounded-[2px] px-4 py-3.5 text-sm focus:outline-none focus:border-craft-accent/60 focus:ring-1 focus:ring-craft-accent/20 transition-all duration-200"
+    : "w-full bg-[#080809] border border-white/[0.09] text-[#EDE8E0] placeholder-[#333337] rounded-[2px] px-4 py-3.5 text-sm focus:outline-none focus:border-[#D97706]/60 focus:ring-1 focus:ring-[#D97706]/20 transition-all duration-200";
 
-  const labelBase =
-    "block text-[#555560] text-[10px] font-bold tracking-[0.2em] uppercase mb-2 select-none";
+  const labelBase = isCraft
+    ? "block text-craft-muted text-[10px] font-bold tracking-[0.2em] uppercase mb-2 select-none"
+    : "block text-[#555560] text-[10px] font-bold tracking-[0.2em] uppercase mb-2 select-none";
 
   return (
     <section
       id="order"
       aria-labelledby="order-heading"
-      className="py-24 md:py-32 border-t border-white/[0.06]"
+      className={`py-24 md:py-32 border-t ${isCraft ? "border-craft-border" : "border-white/[0.06]"}`}
     >
       <div className="max-w-6xl mx-auto px-5">
         <div className="grid md:grid-cols-[5fr_7fr] gap-12 lg:gap-20 items-start">
           {/* Left — контекст */}
           <div className="md:sticky md:top-24">
-            <SectionLabel>Изготовление под заказ</SectionLabel>
+            {isCraft ? (
+              <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.18em] text-craft-accent">
+                Изготовление под заказ
+              </p>
+            ) : (
+              <SectionLabel>Изготовление под заказ</SectionLabel>
+            )}
             <h2
               id="order-heading"
-              className="text-3xl md:text-4xl font-bold text-[#EDE8E0] tracking-tight mb-5"
+              className={`text-3xl md:text-4xl font-bold tracking-tight mb-5 ${isCraft ? "text-craft-text" : "text-[#EDE8E0]"}`}
             >
               Оформить заказ
             </h2>
-            <p className="text-[#555560] text-sm leading-relaxed mb-8">
+            <p className={`text-sm leading-relaxed mb-8 ${isCraft ? "text-craft-muted" : "text-[#555560]"}`}>
               Выберите изделие, оставьте телефон и адрес — мастер свяжется с вами в{" "}
-              <strong className="text-[#C8C2BA] font-semibold">Viber</strong> или перезвонит в
-              течение <strong className="text-[#C8C2BA] font-semibold">2 часов</strong>,
+              <strong className={isCraft ? "text-craft-text font-semibold" : "text-[#C8C2BA] font-semibold"}>Viber</strong> или перезвонит в
+              течение <strong className={isCraft ? "text-craft-text font-semibold" : "text-[#C8C2BA] font-semibold"}>2 часов</strong>,
               подтвердит модель, размер и срок (3–7 дней на изготовление). Отправка Белпочтой
               или Европочтой по всей Беларуси, оплата наложенным платежом.
             </p>
 
             <ul className="space-y-4 mb-10">
               <li className="flex items-start gap-3">
-                <span className="mt-[5px] w-1 h-1 rounded-full bg-[#D97706] shrink-0" />
-                <span className="text-[#555560] text-sm">Массив дуба, ручная работа</span>
+                <span className={`mt-[5px] w-1 h-1 rounded-full shrink-0 ${isCraft ? "bg-craft-accent" : "bg-[#D97706]"}`} />
+                <span className={`text-sm ${isCraft ? "text-craft-muted" : "text-[#555560]"}`}>Массив дуба, ручная работа</span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="mt-[5px] w-1 h-1 rounded-full bg-[#D97706] shrink-0" />
-                <span className="text-[#555560] text-sm">
+                <span className={`mt-[5px] w-1 h-1 rounded-full shrink-0 ${isCraft ? "bg-craft-accent" : "bg-[#D97706]"}`} />
+                <span className={`text-sm ${isCraft ? "text-craft-muted" : "text-[#555560]"}`}>
                   Отделка маслом и воском — безопасно для продуктов
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="mt-[5px] w-1 h-1 rounded-full bg-[#D97706] shrink-0" />
-                <span className="text-[#555560] text-sm">
+                <span className={`mt-[5px] w-1 h-1 rounded-full shrink-0 ${isCraft ? "bg-craft-accent" : "bg-[#D97706]"}`} />
+                <span className={`text-sm ${isCraft ? "text-craft-muted" : "text-[#555560]"}`}>
                   Если с изделием что-то не так при получении — замена или переделка
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="mt-[5px] w-1 h-1 rounded-full bg-[#D97706] shrink-0" />
-                <span className="text-[#555560] text-sm">
+                <span className={`mt-[5px] w-1 h-1 rounded-full shrink-0 ${isCraft ? "bg-craft-accent" : "bg-[#D97706]"}`} />
+                <span className={`text-sm ${isCraft ? "text-craft-muted" : "text-[#555560]"}`}>
                   Оплата при получении — наложенный платёж
                 </span>
               </li>
             </ul>
 
-            <div className="inline-flex items-center gap-3 border border-[#D97706]/25 bg-[#D97706]/[0.06] rounded-[2px] px-4 py-3">
+            <div className={`inline-flex items-center gap-3 border rounded-[2px] px-4 py-3 ${isCraft ? "border-craft-accent/30 bg-craft-accent/[0.08]" : "border-[#D97706]/25 bg-[#D97706]/[0.06]"}`}>
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D97706] opacity-50" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#D97706]" />
+                <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${isCraft ? "bg-craft-accent" : "bg-[#D97706]"} opacity-50`} />
+                <span className={`${isCraft ? "bg-craft-accent" : "bg-[#D97706]"} relative inline-flex rounded-full h-2 w-2`} />
               </span>
-              <span className="text-[#D97706] text-xs font-semibold">
+              <span className={`${isCraft ? "text-craft-accent" : "text-[#D97706]"} text-xs font-semibold`}>
                 Мастер отвечает в течение 2 часов
               </span>
             </div>
           </div>
 
           {/* Right — форма */}
-          <div className="bg-[#111113] border border-white/[0.07] rounded-[3px] p-7 md:p-10">
+          <div className={`rounded-[3px] p-7 md:p-10 ${isCraft ? "bg-craft-surface border border-craft-border" : "bg-[#111113] border border-white/[0.07]"}`}>
             {submitted ? (
               <div className="flex flex-col items-center justify-center min-h-[360px] text-center">
-                <div className="w-16 h-16 rounded-[2px] bg-[#D97706]/10 border border-[#D97706]/25 flex items-center justify-center mb-6">
+                <div className={`w-16 h-16 rounded-[2px] flex items-center justify-center mb-6 ${isCraft ? "bg-craft-accent/10 border border-craft-accent/30" : "bg-[#D97706]/10 border border-[#D97706]/25"}`}>
                   <svg
                     width="24"
                     height="24"
                     viewBox="0 0 24 24"
                     fill="none"
-                    stroke="#D97706"
+                    stroke={isCraft ? "#c9974a" : "#D97706"}
                     strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -177,8 +184,8 @@ export default function BoardOrderForm() {
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                 </div>
-                <h3 className="text-[#EDE8E0] font-bold text-xl mb-2">Заказ отправлен!</h3>
-                <p className="text-[#555560] text-sm max-w-xs leading-relaxed">
+                <h3 className={`font-bold text-xl mb-2 ${isCraft ? "text-craft-text" : "text-[#EDE8E0]"}`}>Заказ отправлен!</h3>
+                <p className={`text-sm max-w-xs leading-relaxed ${isCraft ? "text-craft-muted" : "text-[#555560]"}`}>
                   Мастер свяжется с вами в течение 2 часов, уточнит детали и назовёт точный
                   срок изготовления.
                 </p>
@@ -188,7 +195,7 @@ export default function BoardOrderForm() {
                     setForm({ phone: "", address: "", notes: "" });
                     setProduct("large-board");
                   }}
-                  className="mt-8 text-[#D97706] text-sm hover:text-[#F59E0B] transition-colors underline underline-offset-2"
+                  className={`mt-8 text-sm transition-colors underline underline-offset-2 ${isCraft ? "text-craft-accent hover:text-craft-accent-strong" : "text-[#D97706] hover:text-[#F59E0B]"}`}
                 >
                   Отправить ещё один заказ
                 </button>
@@ -198,7 +205,7 @@ export default function BoardOrderForm() {
                 {/* Тип изделия */}
                 <fieldset>
                   <legend className={labelBase}>
-                    Что заказать <span className="text-[#D97706]">*</span>
+                    Что заказать                    <span className={isCraft ? "text-craft-accent" : "text-[#D97706]"}>*</span>
                   </legend>
                   <div className="space-y-2.5">
                     {visibleProductOptions.map((opt) => (
@@ -206,8 +213,12 @@ export default function BoardOrderForm() {
                         key={opt.value}
                         className={`flex items-center gap-3 cursor-pointer border rounded-[2px] px-4 py-3 text-sm transition-all duration-150 ${
                           product === opt.value
-                            ? "border-[#D97706] bg-[#D97706]/[0.08] text-[#EDE8E0]"
-                            : "border-white/[0.09] bg-[#080809] text-[#555560] hover:border-white/20"
+                            ? isCraft
+                              ? "border-craft-accent bg-craft-accent/[0.08] text-craft-text"
+                              : "border-[#D97706] bg-[#D97706]/[0.08] text-[#EDE8E0]"
+                            : isCraft
+                              ? "border-craft-border bg-craft-bg text-craft-muted hover:border-craft-accent/40"
+                              : "border-white/[0.09] bg-[#080809] text-[#555560] hover:border-white/20"
                         }`}
                       >
                         <input
@@ -221,8 +232,12 @@ export default function BoardOrderForm() {
                         <span
                           className={`w-3.5 h-3.5 rounded-full border shrink-0 ${
                             product === opt.value
-                              ? "border-[#D97706] bg-[#D97706]"
-                              : "border-white/20"
+                              ? isCraft
+                                ? "border-craft-accent bg-craft-accent"
+                                : "border-[#D97706] bg-[#D97706]"
+                              : isCraft
+                                ? "border-craft-border"
+                                : "border-white/20"
                           }`}
                         />
                         {opt.label}
@@ -234,7 +249,7 @@ export default function BoardOrderForm() {
                 {/* Телефон */}
                 <div>
                   <label htmlFor="b-phone" className={labelBase}>
-                    Телефон <span className="text-[#D97706]">*</span>
+                    Телефон                    <span className={isCraft ? "text-craft-accent" : "text-[#D97706]"}>*</span>
                   </label>
                   <input
                     id="b-phone"
@@ -284,7 +299,7 @@ export default function BoardOrderForm() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-[#D97706] text-[#0A0A0B] font-bold text-[15px] py-4 rounded-[2px] hover:bg-[#F59E0B] active:scale-[0.99] transition-all duration-150 flex items-center justify-center gap-2 group mt-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className={`w-full font-bold text-[15px] py-4 rounded-[2px] active:scale-[0.99] transition-all duration-150 flex items-center justify-center gap-2 group mt-2 disabled:opacity-50 disabled:cursor-not-allowed ${isCraft ? "bg-craft-accent text-craft-bg hover:bg-craft-accent-strong" : "bg-[#D97706] text-[#0A0A0B] hover:bg-[#F59E0B]"}`}
                 >
                   {loading ? (
                     <>
@@ -328,7 +343,7 @@ export default function BoardOrderForm() {
                   </div>
                 )}
 
-                <p className="text-center text-[#333337] text-[11px] leading-relaxed pt-1">
+                <p className={`text-center text-[11px] leading-relaxed pt-1 ${isCraft ? "text-craft-muted/60" : "text-[#333337]"}`}>
                   Мастер напишет в Viber или перезвонит в течение 2 часов · Без спама
                 </p>
               </form>

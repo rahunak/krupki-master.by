@@ -260,14 +260,14 @@ export default function BoardCategoryPage(props: BoardPageProps) {
           <h2 id={`articles-${props.category}`} className="text-2xl font-bold mb-6">Полезные статьи</h2>
           <div className="grid md:grid-cols-2 gap-4">
             <Link
-              href="/blog/kak-otpravit-instrument-belpochtoy"
+              href="/blog/kak-otpravit-instrument-belpochtoy/"
               className="block border border-white/[0.07] bg-white/[0.02] rounded-[3px] p-5 hover:border-[#D97706]/40 transition-colors"
             >
               <h3 className="text-[#F59E0B] font-semibold mb-2">Как получить посылку почтой</h3>
               <p className="text-[#7A8494] text-sm">Упаковка, отправка и возврат наложенным платежом — тот же механизм, что и для наших изделий.</p>
             </Link>
             <Link
-              href="/blog/ugol-zatochki-nozha"
+              href="/blog/ugol-zatochki-nozha/"
               className="block border border-white/[0.07] bg-white/[0.02] rounded-[3px] p-5 hover:border-[#D97706]/40 transition-colors"
             >
               <h3 className="text-[#F59E0B] font-semibold mb-2">Под каким углом точить нож</h3>
