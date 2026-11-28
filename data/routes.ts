@@ -1,3 +1,5 @@
+import { PORTFOLIO_INDEXABLE, WORKS } from "@/data/works";
+
 /**
  * Публичные URL сайта — единый источник для sitemap.xml, proxy (канонизация
  * слэшей) и IndexNow. Все пути — со завершающим слэшем (SDD 2.4, 3.4).
@@ -61,6 +63,29 @@ const BLOG_POST_DATES: Record<string, string> = {
   "musat-ili-tochilka": "2026-11-28",
 };
 
+/**
+ * Портфолио попадает в sitemap только когда владелец включил индексацию
+ * (PORTFOLIO_INDEXABLE) и есть хотя бы один реальный кейс. Список кейсов —
+ * data/works.ts, отдельно дублировать URL не нужно.
+ */
+const PORTFOLIO_ROUTES: PublicRoute[] =
+  PORTFOLIO_INDEXABLE && WORKS.length > 0
+    ? [
+        {
+          path: "/raboty/",
+          priority: 0.7,
+          changeFrequency: "monthly",
+          lastModified: SEO_DATE,
+        },
+        ...WORKS.map<PublicRoute>((work) => ({
+          path: `/raboty/${work.slug}/`,
+          priority: 0.6,
+          changeFrequency: "monthly",
+          lastModified: work.publishedAt,
+        })),
+      ]
+    : [];
+
 export const PUBLIC_ROUTES: PublicRoute[] = [
   // Главная — заказ бытовых услуг
   { path: "/", priority: 1, changeFrequency: "weekly", lastModified: SEO_DATE },
@@ -79,8 +104,6 @@ export const PUBLIC_ROUTES: PublicRoute[] = [
   { path: "/zatochka/instrument/", priority: 0.8, changeFrequency: "weekly", lastModified: SEO_DATE },
 
   // Служебные страницы
-  // /raboty/ убрана из sitemap: портфолио пустое (data/works.ts), страница в noindex.
-  // Вернуть строку, когда появятся реальные объекты.
   { path: "/ceny/", priority: 0.7, changeFrequency: "weekly", lastModified: SEO_DATE },
   { path: "/o-mastere/", priority: 0.6, changeFrequency: "monthly", lastModified: NEW_PAGE_DATE },
   { path: "/kontakty/", priority: 0.6, changeFrequency: "monthly", lastModified: REDESIGN_DATE },
@@ -100,6 +123,9 @@ export const PUBLIC_ROUTES: PublicRoute[] = [
     // SEO_DATE (раньше здесь стояло 04.11.2026, и Google не переобходил статьи).
     lastModified: BLOG_POST_DATES[slug] ?? SEO_DATE,
   })),
+
+  // Портфолио — пусто, пока флаг выключен (см. PORTFOLIO_ROUTES выше)
+  ...PORTFOLIO_ROUTES,
 ];
 
 /** Все публичные пути как есть (со слэшем) — whitelist целей редиректа */

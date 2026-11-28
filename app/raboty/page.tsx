@@ -8,32 +8,34 @@ import ServiceZone from "@/components/services/ServiceZone";
 import ServiceForm from "@/components/services/ServiceForm";
 import CTA from "@/components/services/CTA";
 import { SERVICE_CITIES, SERVICE_LIST } from "@/data/services";
-import { WORKS } from "@/data/works";
+import { WORKS, WORKS_PUBLISHED, workPath } from "@/data/works";
 import { SITE_URL } from "@/data/contacts";
 import { pageAlternates } from "@/lib/seo";
 
 /**
  * Портфолио (SDD 4.1, T-22).
  *
- * Блокирующая зависимость: реальные фото объектов (T-09, владелец).
- * Пока их нет, страница работает как страница доверия и объясняет,
- * почему здесь нет стоковых фотографий (см. data/works.ts).
+ * Структура страницы: первый экран → цифры → кейсы → «что внутри кейса» →
+ * зона выезда → форма. Кейсы открываются на /raboty/<slug>/ с разметкой
+ * CreativeWork (см. app/raboty/[slug]/page.tsx).
  *
- * До появления объектов страница закрыта от индексации и убрана из меню/sitemap:
- * пустое портфолио в выдаче и в навигации только теряет доверие.
+ * Индексация управляется одним флагом PORTFOLIO_INDEXABLE (data/works.ts):
+ * пока реальных фото нет, страница закрыта noindex и отсутствует в sitemap.
+ * Снять noindex = поставить флаг true, отдельных правок здесь не нужно.
  */
 const PATH = "/raboty/";
+const H1 = "Наши работы — объекты в Крупках и районе";
+const DESCRIPTION =
+  "Реальные объекты мастера в Крупках и районе: электрика, декоративная штукатурка, отделка. Фото до и после, состав работ, сроки, материалы и стоимость.";
 
 export const metadata: Metadata = {
-  title: "Наши работы — объекты в Крупках и районе | krupki-master.by",
-  description:
-    "Объекты, на которых работал мастер: электрика, декоративная штукатурка, отделочные работы. Крупки, Борисов, Толочин, Новолукомль.",
-  robots: { index: false, follow: true },
+  title: `${H1} | krupki-master.by`,
+  description: DESCRIPTION,
+  robots: { index: WORKS_PUBLISHED, follow: true },
   alternates: pageAlternates(PATH),
   openGraph: {
-    title: "Наши работы — объекты в Крупках и районе",
-    description:
-      "Электрика, декоративная штукатурка, отделочные работы. Крупки, Борисов, Толочин, Новолукомль.",
+    title: H1,
+    description: DESCRIPTION,
     url: `${SITE_URL}${PATH}`,
     siteName: "Krupki Master",
     locale: "ru_BY",
@@ -42,17 +44,38 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Наши работы — объекты в Крупках и районе",
-    description: "Электрика, штукатурка, отделочные работы — объекты в Крупках и районе.",
+    title: H1,
+    description: DESCRIPTION,
     images: [`${SITE_URL}/og_image.png`],
   },
 };
 
+/** Что владелец должен приложить к каждому объекту — каркас будущего кейса */
+const CASE_PARTS = [
+  {
+    title: "Фото «до» и «после»",
+    text: "Сняты на объекте, в одинаковом ракурсе. Без стоков, рендеров и чужих работ.",
+  },
+  {
+    title: "Задача заказчика",
+    text: "Что нужно было сделать, с какими ограничениями и что нельзя было трогать.",
+  },
+  {
+    title: "Состав работ",
+    text: "Этапы от демонтажа до финиша: что делал мастер, что — подрядчик.",
+  },
+  {
+    title: "Факты объекта",
+    text: "Город, площадь, срок, материалы. Без выдуманных цифр и «средних по рынку».",
+  },
+  {
+    title: "Итог",
+    text: "Что получилось, сколько заняло и что учесть, если задача похожая.",
+  },
+];
+
 export default function RabotyPage() {
-  const breadcrumbs: BreadcrumbItem[] = [
-    { name: "Главная", href: "/" },
-    { name: "Работы" },
-  ];
+  const breadcrumbs: BreadcrumbItem[] = [{ name: "Главная", href: "/" }, { name: "Работы" }];
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -65,11 +88,45 @@ export default function RabotyPage() {
     })),
   };
 
+  // CollectionPage + ItemList: поисковик видит, что это подборка объектов,
+  // и получает ссылки на кейсы. Пустой ItemList не выводим — незачем.
+  const collectionJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${SITE_URL}${PATH}#collection`,
+    url: `${SITE_URL}${PATH}`,
+    name: H1,
+    description: DESCRIPTION,
+    inLanguage: "ru-BY",
+    isPartOf: { "@type": "WebSite", name: "Крупки Мастер", url: `${SITE_URL}/` },
+    ...(WORKS.length > 0
+      ? {
+          mainEntity: {
+            "@type": "ItemList",
+            numberOfItems: WORKS.length,
+            itemListElement: WORKS.map((w, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: w.title,
+              url: `${SITE_URL}${workPath(w.slug)}`,
+            })),
+          },
+        }
+      : {}),
+  };
+
+  const cities = new Set(WORKS.map((w) => w.city));
+  const services = new Set(WORKS.map((w) => w.service));
+
   return (
     <div className="min-h-screen bg-[#0C0C0E] text-[#EDE8E0] antialiased overflow-x-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
       />
       <Header />
 
@@ -82,7 +139,7 @@ export default function RabotyPage() {
               Портфолио
             </p>
             <h1 className="text-[2rem] md:text-4xl lg:text-[2.6rem] font-extrabold leading-[1.12] tracking-[-0.02em] mb-5 max-w-3xl">
-              Наши работы — объекты в Крупках и районе
+              {H1}
             </h1>
             <p className="text-[#6E7886] text-base md:text-lg leading-relaxed max-w-2xl mb-8">
               {WORKS.length > 0
@@ -92,11 +149,67 @@ export default function RabotyPage() {
             <CTA variant="hero" orderLabel="Обсудить свою задачу" />
           </section>
 
+          {/* Цифры — только когда есть что считать */}
+          {WORKS.length > 0 && (
+            <section aria-label="Портфолио в цифрах" className="mb-4">
+              <dl className="grid grid-cols-3 gap-3 border-y border-white/[0.07] py-5">
+                {[
+                  { value: WORKS.length, label: "объектов" },
+                  { value: cities.size, label: "городов" },
+                  { value: services.size, label: "видов работ" },
+                ].map((s) => (
+                  <div key={s.label}>
+                    <dt className="sr-only">{s.label}</dt>
+                    <dd>
+                      <span className="block text-2xl md:text-3xl font-extrabold text-[#EDE8E0]">
+                        {s.value}
+                      </span>
+                      <span className="block text-[#555560] text-xs mt-1">{s.label}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
+
           <WorkGallery
             works={WORKS}
             title={WORKS.length > 0 ? "Объекты" : "Фотографии объектов"}
             emptyText="Пока здесь нет фотографий: владелец собирает снимки «до/после» по объектам. Как только они появятся — добавим их с городом, объёмом и сроком. Если нужен пример по конкретной задаче (например, штукатурка в комнате), расскажем о похожих случаях по телефону."
           />
+
+          {/* Каркас кейса: и инструкция владельцу, и объяснение клиенту,
+              что он увидит на странице объекта. */}
+          <section aria-labelledby="case-parts-heading" className="py-10">
+            <h2
+              id="case-parts-heading"
+              className="text-2xl md:text-3xl font-bold tracking-tight mb-3"
+            >
+              Что в каждом кейсе
+            </h2>
+            <p className="text-[#6E7886] text-sm leading-relaxed max-w-2xl mb-7">
+              Одинаковый набор фактов по каждому объекту — чтобы можно было сравнить
+              и понять, подходит ли ваш случай.
+            </p>
+            <ol className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {CASE_PARTS.map((part, i) => (
+                <li
+                  key={part.title}
+                  className="border border-white/[0.07] bg-white/[0.02] rounded-[3px] p-5"
+                >
+                  <span className="font-mono text-[#D97706] text-xs font-bold">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="text-[#EDE8E0] font-semibold text-sm mt-2 mb-2">{part.title}</h3>
+                  <p className="text-[#7A8494] text-sm leading-relaxed">{part.text}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="text-[#555560] text-xs leading-relaxed mt-5 max-w-3xl">
+              Объекты публикуем только с согласия заказчика и без адресов. Если фото
+              по вашей задаче ещё нет, примеры и сроки назовём по телефону.
+            </p>
+          </section>
 
           <ServiceZone />
 

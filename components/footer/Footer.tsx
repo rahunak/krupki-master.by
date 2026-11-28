@@ -2,6 +2,7 @@ import Link from "next/link";
 import { MapPin, Clock, Phone } from "lucide-react";
 import Logo from "../header/Logo";
 import { PHONE_NUMBER } from "@/data/contacts";
+import { WORKS_PUBLISHED } from "@/data/works";
 
 /**
  * Футер (SDD 5): основное направление — бытовые услуги, мастерская
@@ -134,6 +135,16 @@ export default function Footer({ variant = "default" }: { variant?: "default" | 
             >
               О мастере
             </Link>
+            {/* Ссылка появляется вместе с индексацией портфолио:
+                один флаг PORTFOLIO_INDEXABLE в data/works.ts */}
+            {WORKS_PUBLISHED && (
+              <Link
+                href="/raboty/"
+                className={`text-sm transition-colors duration-200 ${t.link}`}
+              >
+                Наши работы
+              </Link>
+            )}
             <Link
               href="/kontakty/"
               className={`text-sm transition-colors duration-200 ${t.link}`}
