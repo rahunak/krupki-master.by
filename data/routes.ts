@@ -35,11 +35,19 @@ export interface PublicRoute {
 }
 
 const NEW_PAGE_DATE = "2026-11-06";
-const OLD_PAGE_DATE = "2026-11-04";
+/** Редизайн сайта (18.11.2026) — контент служебных страниц менялся. */
+const REDESIGN_DATE = "2026-11-18";
+/**
+ * 28.11.2026: переписаны title/description и добавлена перелинковка.
+ * Дата ставится только тем страницам, чьи метаданные действительно менялись
+ * (см. SEO_REPORT_2026-11-28.md). Завышать lastmod нельзя: Google перестаёт
+ * ему доверять и перестаёт переобходить сайт по sitemap.
+ */
+const SEO_DATE = "2026-11-28";
 
 /** Даты новых статей для sitemap: остальные статьи остаются на OLD_PAGE_DATE */
 const BLOG_POST_DATES: Record<string, string> = {
-  "skolko-stoit-zamena-provodki": "2026-11-06",
+  "skolko-stoit-zamena-provodki": "2026-11-28",
   // 2026-11-28: переписаны title/description под запросы из GSC + добавлена
   // коммерческая перелинковка. Дата реально изменённого контента (SDD 3.4).
   "ugol-zatochki-nozha": "2026-11-28",
@@ -55,40 +63,42 @@ const BLOG_POST_DATES: Record<string, string> = {
 
 export const PUBLIC_ROUTES: PublicRoute[] = [
   // Главная — заказ бытовых услуг
-  { path: "/", priority: 1, changeFrequency: "weekly", lastModified: NEW_PAGE_DATE },
+  { path: "/", priority: 1, changeFrequency: "weekly", lastModified: SEO_DATE },
 
-  // Направление 1 — бытовые услуги
-  { path: "/uslugi/", priority: 0.9, changeFrequency: "weekly", lastModified: NEW_PAGE_DATE },
-  { path: "/uslugi/elektrik/", priority: 0.8, changeFrequency: "weekly", lastModified: NEW_PAGE_DATE },
-  { path: "/uslugi/santehnik/", priority: 0.8, changeFrequency: "weekly", lastModified: NEW_PAGE_DATE },
-  { path: "/uslugi/shtukaturka/", priority: 0.8, changeFrequency: "weekly", lastModified: NEW_PAGE_DATE },
-  { path: "/uslugi/remont/", priority: 0.8, changeFrequency: "weekly", lastModified: NEW_PAGE_DATE },
+  // Направление 1 — бытовые услуги (title/description в data/services.ts)
+  { path: "/uslugi/", priority: 0.9, changeFrequency: "weekly", lastModified: SEO_DATE },
+  { path: "/uslugi/elektrik/", priority: 0.8, changeFrequency: "weekly", lastModified: SEO_DATE },
+  { path: "/uslugi/santehnik/", priority: 0.8, changeFrequency: "weekly", lastModified: SEO_DATE },
+  { path: "/uslugi/shtukaturka/", priority: 0.8, changeFrequency: "weekly", lastModified: SEO_DATE },
+  { path: "/uslugi/remont/", priority: 0.8, changeFrequency: "weekly", lastModified: SEO_DATE },
 
-  // Направление 2 — мастерская (заточка)
-  { path: "/zatochka/", priority: 0.9, changeFrequency: "weekly", lastModified: NEW_PAGE_DATE },
-  { path: "/zatochka/nozhi/", priority: 0.8, changeFrequency: "weekly", lastModified: NEW_PAGE_DATE },
-  { path: "/zatochka/cepi-benzopil/", priority: 0.8, changeFrequency: "weekly", lastModified: NEW_PAGE_DATE },
-  { path: "/zatochka/instrument/", priority: 0.8, changeFrequency: "weekly", lastModified: NEW_PAGE_DATE },
+  // Направление 2 — мастерская (заточка; title/description в data/zatochka.ts)
+  { path: "/zatochka/", priority: 0.9, changeFrequency: "weekly", lastModified: SEO_DATE },
+  { path: "/zatochka/nozhi/", priority: 0.8, changeFrequency: "weekly", lastModified: SEO_DATE },
+  { path: "/zatochka/cepi-benzopil/", priority: 0.8, changeFrequency: "weekly", lastModified: SEO_DATE },
+  { path: "/zatochka/instrument/", priority: 0.8, changeFrequency: "weekly", lastModified: SEO_DATE },
 
   // Служебные страницы
   // /raboty/ убрана из sitemap: портфолио пустое (data/works.ts), страница в noindex.
   // Вернуть строку, когда появятся реальные объекты.
-  { path: "/ceny/", priority: 0.7, changeFrequency: "weekly", lastModified: NEW_PAGE_DATE },
+  { path: "/ceny/", priority: 0.7, changeFrequency: "weekly", lastModified: SEO_DATE },
   { path: "/o-mastere/", priority: 0.6, changeFrequency: "monthly", lastModified: NEW_PAGE_DATE },
-  { path: "/kontakty/", priority: 0.6, changeFrequency: "monthly", lastModified: NEW_PAGE_DATE },
+  { path: "/kontakty/", priority: 0.6, changeFrequency: "monthly", lastModified: REDESIGN_DATE },
 
-  // Изделия из дерева — без изменений
-  { path: "/doski/", priority: 0.8, changeFrequency: "weekly", lastModified: OLD_PAGE_DATE },
-  { path: "/doski/razdelochnye/", priority: 0.7, changeFrequency: "weekly", lastModified: OLD_PAGE_DATE },
-  { path: "/doski/menazhnitsy/", priority: 0.7, changeFrequency: "weekly", lastModified: OLD_PAGE_DATE },
+  // Изделия из дерева — title/description переписаны 28.11.2026
+  { path: "/doski/", priority: 0.8, changeFrequency: "weekly", lastModified: SEO_DATE },
+  { path: "/doski/razdelochnye/", priority: 0.7, changeFrequency: "weekly", lastModified: SEO_DATE },
+  { path: "/doski/menazhnitsy/", priority: 0.7, changeFrequency: "weekly", lastModified: SEO_DATE },
 
   // Блог (обновлён под услуги 06.11.2026)
-  { path: "/blog/", priority: 0.8, changeFrequency: "weekly", lastModified: "2026-11-28" },
+  { path: "/blog/", priority: 0.8, changeFrequency: "weekly", lastModified: SEO_DATE },
   ...BLOG_POSTS.map<PublicRoute>((slug) => ({
     path: `/blog/${slug}/`,
     priority: 0.6,
     changeFrequency: "monthly",
-    lastModified: BLOG_POST_DATES[slug] ?? OLD_PAGE_DATE,
+    // 28.11.2026 переписаны title/description всех 17 статей, поэтому дефолт —
+    // SEO_DATE (раньше здесь стояло 04.11.2026, и Google не переобходил статьи).
+    lastModified: BLOG_POST_DATES[slug] ?? SEO_DATE,
   })),
 ];
 
