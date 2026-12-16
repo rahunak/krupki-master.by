@@ -41,7 +41,12 @@ export default function PriceBlock({
                   ) : p.priceFrom === 0 ? (
                     <span className="text-[#6FB3A0] font-sans">бесплатно</span>
                   ) : (
-                    <span className="text-[#F59E0B] font-semibold">от {p.priceFrom} BYN</span>
+                    <span className="inline-flex flex-col items-end">
+                      <span className="text-[#F59E0B] font-semibold">от {p.priceFrom} BYN</span>
+                      {p.priceNote && (
+                        <span className="text-[#7A8494] text-xs font-sans">{p.priceNote}</span>
+                      )}
+                    </span>
                   )}
                 </td>
               </tr>

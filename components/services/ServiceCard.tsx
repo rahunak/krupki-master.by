@@ -11,12 +11,14 @@ export default function ServiceCard({
   description,
   priceFrom,
   priceUnit,
+  priceNote,
 }: {
   href: string;
   name: string;
   description: string;
   priceFrom?: number | null;
   priceUnit?: string;
+  priceNote?: string;
 }) {
   return (
     <Link
@@ -35,6 +37,9 @@ export default function ServiceCard({
             <>
               <span className="text-[#D97706] font-bold">от {priceFrom}</span>{" "}
               <span className="text-[#3D3D42] text-xs">BYN{priceUnit ? ` · ${priceUnit}` : ""}</span>
+              {priceNote && (
+                <span className="block text-[#7A8494] text-xs font-sans">{priceNote}</span>
+              )}
             </>
           ) : (
             <span className="text-[#7A8494] font-sans text-xs">цена после замера</span>

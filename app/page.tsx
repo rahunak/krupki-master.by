@@ -104,6 +104,7 @@ export default function Home() {
                   description={s.lead}
                   priceFrom={s.prices[0]?.priceFrom ?? null}
                   priceUnit={s.prices[0]?.unit}
+                  priceNote={s.prices[0]?.priceNote}
                 />
               ))}
             </div>
@@ -133,6 +134,8 @@ export default function Home() {
               "Сантехника",
               "Декоративная штукатурка",
               "Отделочные работы",
+              "Кухни на заказ",
+              "Мебель на заказ",
               "Другое",
             ]}
             cities={SERVICE_CITIES}

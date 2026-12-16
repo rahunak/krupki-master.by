@@ -18,6 +18,8 @@ const SERVICES_LINKS = [
   { href: "/uslugi/santehnik/", label: "Сантехника" },
   { href: "/uslugi/shtukaturka/", label: "Декоративная штукатурка" },
   { href: "/uslugi/remont/", label: "Отделочные работы" },
+  { href: "/uslugi/kuhni/", label: "Кухни на заказ" },
+  { href: "/uslugi/mebel/", label: "Мебель на заказ" },
   { href: "/ceny/", label: "Цены" },
 ];
 

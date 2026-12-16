@@ -156,6 +156,7 @@ export default function UslugiPage() {
                   description={s.lead}
                   priceFrom={s.prices[0]?.priceFrom ?? null}
                   priceUnit={s.prices[0]?.unit}
+                  priceNote={s.prices[0]?.priceNote}
                 />
               ))}
             </div>

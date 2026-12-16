@@ -48,8 +48,13 @@ export default function MarketPriceTable({ group }: { group: MarketPriceGroup })
                   {p.averageFrom === 0 ? (
                     <span className="text-[#6FB3A0] font-sans">бесплатно</span>
                   ) : (
-                    <span className="text-[#F59E0B] font-semibold">
-                      от {p.averageFrom} BYN
+                    <span className="inline-flex flex-col items-end">
+                      <span className="text-[#F59E0B] font-semibold">
+                        от {p.averageFrom} BYN
+                      </span>
+                      {p.note && (
+                        <span className="text-[#7A8494] text-xs font-sans">{p.note}</span>
+                      )}
                     </span>
                   )}
                 </td>

@@ -18,6 +18,8 @@ export interface MarketPriceItem {
   averageFrom: number;
   /** Разброс цен в открытых прайсах */
   range: string;
+  /** Подпись рядом с ценой, например «по согласованию» */
+  note?: string;
 }
 
 export interface MarketPriceGroup {
@@ -171,6 +173,69 @@ export const MARKET_PRICE_GROUPS: MarketPriceGroup[] = [
         unit: "за метр",
         averageFrom: 12,
         range: "8–20 BYN/м",
+      },
+    ],
+  },
+  {
+    slug: "kuhni-mebel",
+    title: "Кухни и мебель на заказ",
+    path: "/uslugi/kuhni/",
+    items: [
+      {
+        name: "Замер и консультация",
+        unit: "за выезд",
+        averageFrom: 50,
+        range: "по согласованию",
+        note: "по согласованию",
+      },
+      {
+        name: "Кухня с фасадами ЛДСП",
+        unit: "за п.м.",
+        averageFrom: 1200,
+        range: "от 250 до 1500 BYN/п.м",
+        note: "по согласованию",
+      },
+      {
+        name: "Кухня с фасадами МДФ",
+        unit: "за п.м.",
+        averageFrom: 1500,
+        range: "от 477 до 2500 BYN/п.м",
+        note: "по согласованию",
+      },
+      {
+        name: "Типовая прямая кухня 2,4 м",
+        unit: "за кухню",
+        averageFrom: 2800,
+        range: "от 1500 до 5400 BYN",
+        note: "по согласованию",
+      },
+      {
+        name: "Шкаф-купе",
+        unit: "за м²",
+        averageFrom: 350,
+        range: "от 350 BYN/м²",
+        note: "по согласованию",
+      },
+      {
+        name: "Гардеробная",
+        unit: "за п.м.",
+        averageFrom: 320,
+        range: "от 320 BYN/п.м",
+        note: "по согласованию",
+      },
+      {
+        name: "Корпусная мебель (прихожая, спальня)",
+        unit: "за заказ",
+        averageFrom: 2500,
+        range: "от 1260 до 6600 BYN",
+        note: "по согласованию",
+      },
+      {
+        name: "Доставка и сборка",
+        unit: "за заказ",
+        averageFrom: 200,
+        range: "от 150 до 300 BYN",
+        note: "по согласованию",
       },
     ],
   },

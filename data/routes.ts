@@ -46,6 +46,8 @@ const REDESIGN_DATE = "2026-11-18";
  * ему доверять и перестаёт переобходить сайт по sitemap.
  */
 const SEO_DATE = "2026-11-28";
+/** 16.12.2026: новые услуги — кухни и мебель на заказ. */
+const NEW_SERVICE_DATE = "2026-12-16";
 
 /** Даты новых статей для sitemap: остальные статьи остаются на OLD_PAGE_DATE */
 const BLOG_POST_DATES: Record<string, string> = {
@@ -91,11 +93,13 @@ export const PUBLIC_ROUTES: PublicRoute[] = [
   { path: "/", priority: 1, changeFrequency: "weekly", lastModified: SEO_DATE },
 
   // Направление 1 — бытовые услуги (title/description в data/services.ts)
-  { path: "/uslugi/", priority: 0.9, changeFrequency: "weekly", lastModified: SEO_DATE },
+  { path: "/uslugi/", priority: 0.9, changeFrequency: "weekly", lastModified: NEW_SERVICE_DATE },
   { path: "/uslugi/elektrik/", priority: 0.8, changeFrequency: "weekly", lastModified: SEO_DATE },
   { path: "/uslugi/santehnik/", priority: 0.8, changeFrequency: "weekly", lastModified: SEO_DATE },
   { path: "/uslugi/shtukaturka/", priority: 0.8, changeFrequency: "weekly", lastModified: SEO_DATE },
   { path: "/uslugi/remont/", priority: 0.8, changeFrequency: "weekly", lastModified: SEO_DATE },
+  { path: "/uslugi/kuhni/", priority: 0.8, changeFrequency: "weekly", lastModified: NEW_SERVICE_DATE },
+  { path: "/uslugi/mebel/", priority: 0.8, changeFrequency: "weekly", lastModified: NEW_SERVICE_DATE },
 
   // Направление 2 — мастерская (заточка; title/description в data/zatochka.ts)
   { path: "/zatochka/", priority: 0.9, changeFrequency: "weekly", lastModified: SEO_DATE },
@@ -104,7 +108,7 @@ export const PUBLIC_ROUTES: PublicRoute[] = [
   { path: "/zatochka/instrument/", priority: 0.8, changeFrequency: "weekly", lastModified: SEO_DATE },
 
   // Служебные страницы
-  { path: "/ceny/", priority: 0.7, changeFrequency: "weekly", lastModified: SEO_DATE },
+  { path: "/ceny/", priority: 0.7, changeFrequency: "weekly", lastModified: NEW_SERVICE_DATE },
   { path: "/o-mastere/", priority: 0.6, changeFrequency: "monthly", lastModified: NEW_PAGE_DATE },
   { path: "/kontakty/", priority: 0.6, changeFrequency: "monthly", lastModified: REDESIGN_DATE },
 
