@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ArticleLayout, { ArticleCTA, ArticleMeta } from "@/components/blog/ArticleLayout";
+import RelatedService from "@/components/blog/RelatedService";
 import { pageAlternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
   // Запрос «как ухаживать за разделочной доской из дуба» ведёт сюда с позиции 1.0,
   // а «чем пропитать» в title не было — CTR 3.2% (155 показов). Добавили оба интента.
-  title: "Уход за доской из дуба: масло или воск | krupki-master.by",
+  title: "Уход за доской из дуба: масло, воск, сушка | krupki-master.by",
   description:
-    "Масло, воск или масло-воск: чем и как часто пропитывать дубовую доску, как обработать новую и почему нельзя мыть в посудомойке. Пошаговый уход и главные запреты.",
+    "Как пропитать новую дубовую доску маслом и воском, как часто обновлять покрытие и сушить. Главные запреты: посудомойка, замачивание, батарея.",
   alternates: pageAlternates("/blog/uhod-za-doskoy-iz-duba/"),
   openGraph: {
-    title: "Уход за доской из дуба: масло или воск | krupki-master.by",
+    title: "Уход за доской из дуба: масло, воск, сушка | krupki-master.by",
     description:
       "Как обработать новую доску, чем покрыть и как часто обновлять пропитку — и почему нельзя мыть в посудомойке.",
     url: "https://krupki-master.by/blog/uhod-za-doskoy-iz-duba/",
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Чем пропитать доску из дуба: масло, воск и запреты",
+    title: "Уход за доской из дуба: масло, воск, сушка | krupki-master.by",
     description: "Практический гайд: первая пропитка, обновление, посудомойка под запретом.",
     images: ["https://krupki-master.by/og-razdelochnye.jpg"],
   },
@@ -37,10 +38,10 @@ export const metadata: Metadata = {
 
 const META: ArticleMeta = {
   slug: "uhod-za-doskoy-iz-duba",
-  title: "Уход за доской из дуба: масло или воск | krupki-master.by",
+  title: "Уход за доской из дуба: масло, воск, сушка | krupki-master.by",
   h1: "Как ухаживать за разделочной доской из дуба: масло, воск и главные запреты",
   description:
-    "Масло, воск или масло-воск: чем и как часто пропитывать дубовую доску, как обработать новую и почему нельзя мыть в посудомойке. Пошаговый уход и главные запреты.",
+    "Как пропитать новую дубовую доску маслом и воском, как часто обновлять покрытие и сушить. Главные запреты: посудомойка, замачивание, батарея.",
   publishedAt: "2026-10-23T13:00:00+03:00",
 };
 
@@ -118,6 +119,13 @@ export default function Post() {
         <Link href="/doski/razdelochnye/" className="text-[#D97706] hover:underline">разделочные доски из дуба под заказ</Link>{" "}
         и <Link href="/doski/menazhnitsy/" className="text-[#D97706] hover:underline">менажницы из дуба</Link>.
       </p>
+
+      <RelatedService
+        title="Дубовые доски с пропиткой маслом и воском"
+        text="Изготавливаем разделочные доски из массива дуба под ваш размер. Каждая доска уже пропитана маслом и воском, к заказу прилагаем инструкцию по уходу."
+        href="/doski/razdelochnye/"
+        linkLabel="Разделочные доски из дуба под заказ"
+      />
 
       <ArticleCTA text="Делаем доски из массива дуба, покрытые маслом и воском под ваш размер — с инструкцией по уходу в комплекте. Срок изготовления 3–7 дней, доставка по Беларуси." />
     </ArticleLayout>

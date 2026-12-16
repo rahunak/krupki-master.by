@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ArticleLayout, { ArticleCTA, ArticleMeta } from "@/components/blog/ArticleLayout";
+import RelatedService from "@/components/blog/RelatedService";
 import { pageAlternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
   // 71 символ — обрезался в выдаче. Запросы «плюсы и минусы» и «какую выбрать»
   // вынесены в title, сравнение материалов осталось вторым смыслом.
-  title: "Разделочная доска: дуб или бамбук | krupki-master.by",
+  title: "Разделочная доска: дуб, бамбук или пластик | krupki-master.by",
   description:
-    "Плюсы и минусы дуба, бамбука, пластика и стали: что бережёт нож, что безопаснее для мяса и сколько служит каждая доска. Сравнение без рекламы и советы по уходу.",
+    "Плюсы и минусы дуба, бамбука, пластика и стали: что безопаснее для мяса, бережнее для ножей и сколько служит. Короткий чек-лист для выбора.",
   alternates: pageAlternates("/blog/kak-vybrat-razdelochnuyu-dosku/"),
   openGraph: {
-    title: "Разделочная доска: дуб или бамбук | krupki-master.by",
+    title: "Разделочная доска: дуб, бамбук или пластик | krupki-master.by",
     description:
       "Честное сравнение материалов: что лучше для мяса, бережнее для ножей и безопаснее для здоровья.",
     url: "https://krupki-master.by/blog/kak-vybrat-razdelochnuyu-dosku/",
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Разделочная доска: дуб против бамбука, пластика и стали",
+    title: "Разделочная доска: дуб, бамбук или пластик | krupki-master.by",
     description: "Честное сравнение материалов — и сколько служит каждый из них.",
     images: ["https://krupki-master.by/blog_og/og-blog-vybor.jpg"],
   },
@@ -37,10 +38,10 @@ export const metadata: Metadata = {
 
 const META: ArticleMeta = {
   slug: "kak-vybrat-razdelochnuyu-dosku",
-  title: "Разделочная доска: дуб или бамбук | krupki-master.by",
+  title: "Разделочная доска: дуб, бамбук или пластик | krupki-master.by",
   h1: "Как выбрать разделочную доску: дуб, бамбук, пластик, сталь — честное сравнение",
   description:
-    "Плюсы и минусы дуба, бамбука, пластика и стали: что бережёт нож, что безопаснее для мяса и сколько служит каждая доска. Сравнение без рекламы и советы по уходу.",
+    "Плюсы и минусы дуба, бамбука, пластика и стали: что безопаснее для мяса, бережнее для ножей и сколько служит. Короткий чек-лист для выбора.",
   publishedAt: "2026-10-24T12:00:00+03:00",
 };
 
@@ -139,6 +140,22 @@ export default function Post() {
         <li><strong>Обработка:</strong> только масло и воск — никаких лака и морилки;</li>
         <li><strong>Если доска нужна и гостям:</strong> красивая поверхность для подачи — это уже <Link href="/blog/chto-takoe-menazhnitsa/" className="text-[#D97706] hover:underline">менажница</Link>.</li>
       </ul>
+
+      <p>
+        Если доски выбираете под новую кухню, саму кухню или мебель можно заказать
+        по размерам помещения:{" "}
+        <Link href="/uslugi/kuhni/" className="text-[#D97706] hover:underline">кухни на заказ</Link>{" "}
+        и{" "}
+        <Link href="/uslugi/mebel/" className="text-[#D97706] hover:underline">мебель на заказ</Link>{" "}
+        — с замером, проектом и сборкой.
+      </p>
+
+      <RelatedService
+        title="Разделочные доски из дуба на заказ"
+        text="Делаем доски из массива дуба под ваш размер: пропитаны маслом и воском, с инструкцией по уходу. Изготовление 3–7 дней, доставка по Беларуси."
+        href="/doski/razdelochnye/"
+        linkLabel="Разделочные доски из дуба под заказ"
+      />
 
       <ArticleCTA text="Подберём доску из массива дуба под ваш размер и сценарий кухни (масло + воск, 3–7 дней на изготовление, доставка по Беларуси). Напишите нам, какой размер нужен." />
     </ArticleLayout>

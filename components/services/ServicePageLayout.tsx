@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import Header from "@/components/header/Header";
 import Footer from "@/components/footer/Footer";
 import MobileCTA from "@/components/sections/MobileCTA";
@@ -187,6 +188,13 @@ export default function ServicePageLayout({ service }: { service: Service }) {
           </section>
 
           <PriceBlock items={service.prices} title={`Цены: ${service.serviceName.toLowerCase()}`} />
+          <p className="text-[#555560] text-sm leading-relaxed -mt-8 mb-8">
+            Средние цены по рынку Беларуси и что входит в работу — в разделе{" "}
+            <Link href="/ceny/" className="text-[#D97706] hover:underline">
+              «Цены»
+            </Link>
+            .
+          </p>
 
           {/* Как проходит работа */}
           <section aria-labelledby="steps-heading" className="py-10">
