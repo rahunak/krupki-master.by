@@ -28,6 +28,19 @@ const nextConfig: NextConfig = {
         destination: "/uslugi/elektrik/",
         statusCode: 301,
       },
+      // GSC 404 (20.12.2026): старое направление «изделия из дерева» теперь
+      // живёт на /doski/. Внешние ссылки (hapai.by, объявления) ведут на
+      // старый URL — постоянный редирект сохраняет вес и снимает 404.
+      {
+        source: "/izdeliya-iz-dereva",
+        destination: "/doski/",
+        statusCode: 301,
+      },
+      {
+        source: "/izdeliya-iz-dereva/",
+        destination: "/doski/",
+        statusCode: 301,
+      },
       // GSC «Страница с переадресацией»: единый канонический хост.
       // www-поддомен указывает на Vercel, но его сертификат покрывает только
       // apex-домен, поэтому HTTPS-цепочка для www рвётся. Гарантируем 308
