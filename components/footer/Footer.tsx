@@ -166,6 +166,17 @@ export default function Footer({ variant = "default" }: { variant?: "default" | 
           <p className={`text-xs ${t.copyright}`}>
             © 2026 Krupki Master · Бытовые услуги и мастерская · Крупки + 50 км
           </p>
+          <p className={`text-xs ${t.copyright}`}>
+            Сделано на{" "}
+            <a
+              href="https://evgeny-zaiko.by/?utm_source=krupki-master.by"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`whitespace-nowrap underline underline-offset-2 transition-colors ${t.link}`}
+            >
+              evgeny-zaiko.by
+            </a>
+          </p>
         </div>
       </div>
     </footer>
